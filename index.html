@@ -52,6 +52,7 @@ nav .wrap{display:flex;align-items:center;gap:12px 32px;min-height:76px;flex-wra
 .hero .photo img{width:100%;height:100%;object-fit:cover}
 .feats{display:grid;gap:26px}
 .feat{display:flex;gap:14px;align-items:center;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;line-height:1.35}
+.feat small{display:block;margin-top:4px;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--soft)}
 .feat svg{width:34px;height:34px;flex:none;stroke:var(--ink);fill:none;stroke-width:1.4}
 .hero .photo{position:relative}
 .hero .photo img{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
@@ -202,8 +203,8 @@ dialog::backdrop{background:rgba(30,18,10,.65)}
   <div class="feats">
    <div class="feat"><svg viewBox="0 0 32 32"><path d="M6 10l10-5 10 5v12l-10 5-10-5z"/><path d="M6 10l10 5 10-5M16 15v12"/></svg>In 3D từ nhựa PLA</div>
    <div class="feat"><svg viewBox="0 0 32 32"><path d="M11 20a8 8 0 1 1 10 0v3H11z"/><path d="M12 27h8"/></svg>Bóng LED vàng ấm áp</div>
-   <div class="feat"><svg viewBox="0 0 32 32"><circle cx="11" cy="12" r="5"/><circle cx="21" cy="12" r="5"/><circle cx="16" cy="20" r="5"/></svg>Nhiều màu để lựa chọn</div>
-   <div class="feat"><svg viewBox="0 0 32 32"><path d="M16 27s-10-6-10-13a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 7-10 13-10 13z"/></svg>Làm thủ công tại tiệm</div>
+   <div class="feat"><svg viewBox="0 0 32 32"><circle cx="11" cy="12" r="5"/><circle cx="21" cy="12" r="5"/><circle cx="16" cy="20" r="5"/></svg><span>Nhiều màu để lựa chọn<small>Có thể in tên và logo</small></span></div>
+   <div class="feat"><svg viewBox="0 0 32 32"><path d="M16 27s-10-6-10-13a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 7-10 13-10 13z"/></svg><span>Làm thủ công<small>Tại xưởng in 3D của Plasti</small></span></div>
   </div>
  </div>
 </header>
@@ -229,7 +230,7 @@ dialog::backdrop{background:rgba(30,18,10,.65)}
   <div class="trust">
    <div><svg viewBox="0 0 32 32"><path d="M6 10l10-5 10 5v12l-10 5-10-5z"/></svg><p><b>Nhựa PLA</b><span>Gốc thực vật, không chứa BPA</span></p></div>
    <div><svg viewBox="0 0 32 32"><path d="M11 20a8 8 0 1 1 10 0v3H11z"/><path d="M12 27h8"/></svg><p><b>Bóng LED vàng</b><span>Từ 1W đến 5W, tiết kiệm điện</span></p></div>
-   <div><svg viewBox="0 0 32 32"><circle cx="11" cy="12" r="5"/><circle cx="21" cy="12" r="5"/><circle cx="16" cy="20" r="5"/></svg><p><b>Nhiều màu nhựa</b><span>Chọn màu hợp góc nhà bạn</span></p></div>
+   <div><svg viewBox="0 0 32 32"><circle cx="11" cy="12" r="5"/><circle cx="21" cy="12" r="5"/><circle cx="16" cy="20" r="5"/></svg><p><b>Nhiều màu nhựa</b><span>Có thể in tên và logo theo yêu cầu</span></p></div>
    <div><svg viewBox="0 0 32 32"><path d="M5 7h22v15H14l-6 5v-5H5z"/></svg><p><b>Tư vấn tận tình</b><span>Qua Zalo, Instagram, Facebook, TikTok</span></p></div>
   </div>
  </div>
@@ -263,7 +264,7 @@ dialog::backdrop{background:rgba(30,18,10,.65)}
 <footer id="lien-he">
  <div class="wrap">
   <div class="cols">
-   <div><p class="big">Plasti – Tiệm đèn dưới biển</p><p>Đèn in 3D thủ công cho nhà ở, quán xá và làm quà tặng. Nhắn tin để đặt đèn hoặc hỏi thêm về màu sắc, kích thước.</p><div class="soc" id="soc"></div></div>
+   <div><p class="big">Plasti – Tiệm đèn dưới biển</p><p>Đèn in 3D thủ công cho nhà ở, quán xá và làm quà tặng. Nhắn tin để đặt đèn hoặc hỏi thêm về màu sắc, kích thước, in tên và logo.</p><div class="soc" id="soc"></div></div>
    <div><h4>Bộ sưu tập</h4><ul id="fLines1"></ul></div>
    <div><h4>&nbsp;</h4><ul id="fLines2"></ul></div>
    <div><h4>Liên hệ</h4><ul id="fContact"></ul></div>
