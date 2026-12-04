@@ -247,7 +247,7 @@ dialog::backdrop{background:rgba(30,18,10,.65)}
    </div>
    <div>
     <ol class="eng-steps">
-     <li><b>Chọn mẫu</b>Các mẫu có nhãn "Khắc tên được" trong bộ sưu tập.</li>
+     <li><b>Chọn mẫu</b>Xem các mẫu ở mục "Tên &amp; màu sắc" trong bộ sưu tập.</li>
      <li><b>Gửi tên hoặc logo</b>Nhắn Plasti nội dung, file logo và màu nhựa bạn thích.</li>
      <li><b>Duyệt và nhận đèn</b>Plasti báo giá, gửi bản xem trước rồi in đèn cho bạn.</li>
     </ol>
@@ -375,10 +375,10 @@ const $=id=>document.getElementById(id);
 $('navIcons').innerHTML=CONTACT.slice(0,4).map(c=>`<a class="ic" href="${c.url}" target="_blank" rel="noopener" aria-label="${c.name}">${ICON[c.k]}</a>`).join('');
 
 let cur="all";
-const TABS=[["all","Tất cả"],["ngu","Đèn trang trí"],["tuong","Đèn treo tường"],["eng","Khắc tên được"]];
+const TABS=[["all","Tất cả"],["ngu","Đèn trang trí"],["tuong","Đèn treo tường"],["eng","Tên & màu sắc"]];
 const render=()=>{
  $('tabs').innerHTML=TABS.map(([k,t])=>`<button class="tab" data-k="${k}" aria-pressed="${k===cur}">${t}</button>`).join('');
- $('grid').innerHTML=LAMPS.filter(l=>cur==="all"||(cur==="eng"?l.eng:l.cat===cur)).map(l=>`<button class="card" data-id="${l.id}"><div class="ph"><img src="${src(l.img[0])}" alt="${l.name}" loading="lazy">${l.eng?'<span class="badge">Khắc tên được</span>':''}</div><div class="b"><span class="tag">${CAT[l.cat]}</span><h3>${l.name}</h3><span class="sp">${l.short}</span><span class="pr">${vnd(l.price)}<span class="plus" aria-hidden="true">+</span></span></div></button>`).join('')};
+ $('grid').innerHTML=LAMPS.filter(l=>cur==="all"||(cur==="eng"?l.eng:l.cat===cur)).map(l=>`<button class="card" data-id="${l.id}"><div class="ph"><img src="${src(l.img[0])}" alt="${l.name}" loading="lazy"></div><div class="b"><span class="tag">${CAT[l.cat]}</span><h3>${l.name}</h3><span class="sp">${l.short}</span><span class="pr">${vnd(l.price)}<span class="plus" aria-hidden="true">+</span></span></div></button>`).join('')};
 render();
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){cur=b.dataset.k;render()}});
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>{cur=a.dataset.go;render();$('bo-suu-tap').scrollIntoView()}));
