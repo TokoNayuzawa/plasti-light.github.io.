@@ -179,8 +179,7 @@ dialog::backdrop{background:rgba(30,18,10,.65)}
 .inf .price{font-size:24px;font-weight:700}
 .inf ul{margin:0;padding-left:18px;color:var(--soft);display:grid;gap:4px}
 .inf .desc{color:var(--soft)}
-.msg{background:#fff;border:1px solid var(--line);padding:12px 14px;font-size:15px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.msg button{min-height:40px;padding:6px 14px;border:1px solid var(--dark);background:none;font:600 13px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.msg{background:#fff;border:1px solid var(--line);padding:16px 18px;font:500 21px/1.3 Lora,Georgia,serif;color:var(--ink)}
 .chs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .chs a{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border:1px solid var(--line);background:#fff;text-decoration:none;font-weight:600;font-size:14px}
 .chs a:hover{border-color:var(--dark)}
@@ -330,7 +329,7 @@ dialog::backdrop{background:rgba(30,18,10,.65)}
    <p class="engnote" id="dEng" hidden>Mẫu này có thể khắc tên và logo theo yêu cầu.</p>
    <ul id="dSpec"></ul>
    <p class="pla" id="dPla"></p>
-   <div class="msg"><span id="dMsg"></span><button id="copy">Chép tin nhắn</button></div>
+   <p class="msg" id="dMsg"></p>
    <div class="chs" id="dCh"></div>
   </div>
  </div>
@@ -413,7 +412,7 @@ const open=id=>{const l=LAMPS.find(x=>x.id===id);if(!l)return;n=l.img.length;
  $('thumbs').innerHTML=l.img.map((k,i)=>`<button data-i="${i}" aria-current="${i===0}" aria-label="Ảnh ${i+1}"><img src="${src(k)}" alt=""></button>`).join('');
  $('dCat').textContent=CAT[l.cat];$('dName').textContent=l.name;$('dPrice').textContent=vnd(l.price);$('dDesc').textContent=l.desc;
  $('dSpec').innerHTML=[MAT,...l.spec].map(s=>`<li>${s}</li>`).join('');$('dPla').textContent=PLA;
- $('dEng').hidden=!l.eng;msg=l.eng?`Chào Plasti, mình muốn đặt ${l.name} (${vnd(l.price)}) và khắc tên/logo.`:`Chào Plasti, mình muốn đặt ${l.name} (${vnd(l.price)}).`;$('dMsg').textContent=msg;$('copy').textContent="Chép tin nhắn";
+ $('dEng').hidden=!l.eng;$('dMsg').textContent=l.eng?"Chọn màu bạn thích, khắc tên bạn thương.":"Chọn màu bạn thích.";
  $('dCh').innerHTML=CONTACT.map(c=>`<a href="${c.url}" target="_blank" rel="noopener"><i style="background:${c.bg};color:#fff">${ICON[c.k]}</i>Nhắn qua ${c.name}</a>`).join('');
  dlg.showModal?dlg.showModal():dlg.setAttribute('open','');sl.scrollLeft=0};
 document.body.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b&&!b.closest('dialog')){e.preventDefault();open(b.dataset.id)}});
@@ -424,7 +423,7 @@ $('next').addEventListener('click',()=>go((idx()+1)%n));
 dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go((idx()-1+n)%n);if(e.key==='ArrowRight')go((idx()+1)%n)});
 $('close').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-$('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(msg);e.target.textContent="Đã chép"}catch(_){e.target.textContent="Hãy chép tay"}});
+
 }
 </script>
 </body>
