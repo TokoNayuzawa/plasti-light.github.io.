@@ -235,7 +235,6 @@ dialog::backdrop{background:rgba(30,18,10,.65)}
  </div>
 </header>
 
-<section class="strip" aria-label="Các dòng đèn"><div class="wrap" id="strip"></div></section>
 
 <section class="eng" id="khac-ten">
  <div class="wrap">
@@ -374,7 +373,6 @@ const src=k=>`img/${k}.jpg`;
 const $=id=>document.getElementById(id);
 
 $('navIcons').innerHTML=CONTACT.slice(0,4).map(c=>`<a class="ic" href="${c.url}" target="_blank" rel="noopener" aria-label="${c.name}">${ICON[c.k]}</a>`).join('');
-$('strip').innerHTML=LAMPS.map(l=>`<button data-id="${l.id}"><img src="${src(l.img[0])}" alt="" loading="lazy">${l.name.replace('Đèn ','')}</button>`).join('');
 
 let cur="all";
 const TABS=[["all","Tất cả"],["ngu","Đèn trang trí"],["tuong","Đèn treo tường"],["eng","Khắc tên được"]];
