@@ -73,7 +73,7 @@ nav .wrap{display:flex;align-items:center;gap:12px 32px;min-height:76px;flex-wra
 .btn.line:hover{background:rgba(42,26,16,.08)}
 .eng{background:var(--dark);color:#f6ece0;padding-block:clamp(40px,5vw,72px)}
 .eng .eye{color:#e8b98a}
-.eng-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-bottom:clamp(28px,3.5vw,44px)}
+.eng-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
 .eng-txt{display:grid;gap:18px;justify-items:start}
 .eng-txt>p{color:#d9c5b1;font-size:17px;max-width:44em}
 .eng-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:n}
@@ -248,14 +248,12 @@ dialog::backdrop{background:rgba(30,18,10,.65)}
    </div>
    <div>
     <ol class="eng-steps">
-     <li><b>Chọn mẫu</b>Một trong các loại đèn khắc tên được bên dưới.</li>
+     <li><b>Chọn mẫu</b>Các mẫu có nhãn "Khắc tên được" trong bộ sưu tập.</li>
      <li><b>Gửi tên hoặc logo</b>Nhắn Plasti nội dung, file logo và màu nhựa bạn thích.</li>
      <li><b>Duyệt và nhận đèn</b>Plasti báo giá, gửi bản xem trước rồi in đèn cho bạn.</li>
     </ol>
    </div>
   </div>
-  <div class="eng-head"><h3>Các loại đèn có thể khắc tên được</h3><span id="engCount"></span></div>
-  <div class="eng-grid" id="engGrid"></div>
  </div>
 </section>
 
@@ -384,8 +382,6 @@ const render=()=>{
  $('tabs').innerHTML=TABS.map(([k,t])=>`<button class="tab" data-k="${k}" aria-pressed="${k===cur}">${t}</button>`).join('');
  $('grid').innerHTML=LAMPS.filter(l=>cur==="all"||(cur==="eng"?l.eng:l.cat===cur)).map(l=>`<button class="card" data-id="${l.id}"><div class="ph"><img src="${src(l.img[0])}" alt="${l.name}" loading="lazy">${l.eng?'<span class="badge">Khắc tên được</span>':''}</div><div class="b"><span class="tag">${CAT[l.cat]}</span><h3>${l.name}</h3><span class="sp">${l.short}</span><span class="pr">${vnd(l.price)}<span class="plus" aria-hidden="true">+</span></span></div></button>`).join('')};
 render();
-const EL=LAMPS.filter(l=>l.eng);$('engCount').textContent=`${EL.length} mẫu · nhắn Plasti để được báo giá khắc`;
-$('engGrid').innerHTML=EL.map(l=>`<button class="card" data-id="${l.id}"><div class="ph"><img src="${src(l.img[0])}" alt="${l.name}" loading="lazy"></div><div class="b"><span class="tag">${CAT[l.cat]}</span><h3>${l.name}</h3><span class="sp">${l.short}</span><span class="pr">${vnd(l.price)}<span class="plus" aria-hidden="true">+</span></span></div></button>`).join('');
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){cur=b.dataset.k;render()}});
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>{cur=a.dataset.go;render();$('bo-suu-tap').scrollIntoView()}));
 
