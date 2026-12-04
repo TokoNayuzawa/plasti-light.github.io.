@@ -389,7 +389,7 @@ const fl=l=>`<li><a href="#bo-suu-tap" data-id="${l.id}">${l.name}</a></li>`;
 $('fLines1').innerHTML=LAMPS.slice(0,5).map(fl).join('');
 $('fLines2').innerHTML=LAMPS.slice(5).map(fl).join('');
 $('fContact').innerHTML=CONTACT.map(c=>`<li><a href="${c.url}" target="_blank" rel="noopener">${c.name}: ${c.handle}</a></li>`).join('')+`<li><a href="https://maps.app.goo.gl/nohbsq3wZtdqnTsYA" target="_blank" rel="noopener">Địa chỉ cửa hàng: xem Google Maps</a></li>`;
-const SH=[["h3","Đèn thẳng màu cam đang sáng trên chân gỗ"],["h4","Đèn xoè cam trên bàn làm việc"],["h13","Đèn hoa 6 cánh nhiều màu"],["h7","Đèn xếp ly màu kem giữa cây thông"],["h11","Đèn hai lồng bên giường ngủ"],["h9","Đèn candy treo tường"],["h1","Đèn thẳng trắng cạnh chậu cây"]];
+const SH=[["h10","Đèn bông bóng hình bông hoa đang sáng trên tường"],["h4","Đèn xoè cam trên bàn làm việc"],["h13","Đèn hoa 6 cánh nhiều màu"],["h7","Đèn xếp ly màu kem giữa cây thông"],["h11","Đèn hai lồng bên giường ngủ"],["h9","Đèn candy treo tường"],["h1","Đèn thẳng trắng cạnh chậu cây"]];
 const show=$('show'),sd=$('showDots');let si=0,st=null;
 show.insertAdjacentHTML('afterbegin',SH.map(([k,a],i)=>`<img src="${src(k)}" alt="${a}"${i?' loading="lazy"':''} class="${i?'':'on'}">`).join(''));
 sd.innerHTML=SH.map((_,i)=>`<button data-s="${i}" aria-label="Ảnh ${i+1}" aria-current="${i===0}"></button>`).join('');
