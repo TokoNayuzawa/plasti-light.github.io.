@@ -36,7 +36,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #e8913a;outline-offset:3p
 nav{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:12px 32px;min-height:76px;flex-wrap:wrap}
 .logo img{height:58px;width:auto}
-.menu{display:flex;flex-wrap:wrap;gap:4px 28px;margin:0 auto}
+.menu{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0 auto}
 .menu a{text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:10px 0}
 .menu a:hover{color:#c0592b}
 .icons{display:flex;gap:6px}
@@ -67,6 +67,30 @@ nav .wrap{display:flex;align-items:center;gap:12px 32px;min-height:76px;flex-wra
 @media(hover:none){.sbtn{opacity:1}}
 .pla{font-size:14px;background:#edf2e4;color:#3d5626;padding:10px 14px}
 .addr{font-size:14px;color:var(--soft)}
+/* engrave section */
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.btn.line{background:transparent;color:var(--dark);box-shadow:inset 0 0 0 2px var(--dark)}
+.btn.line:hover{background:rgba(42,26,16,.08)}
+.eng{background:var(--dark);color:#f6ece0;padding-block:clamp(40px,5vw,72px)}
+.eng .eye{color:#e8b98a}
+.eng-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-bottom:clamp(28px,3.5vw,44px)}
+.eng-txt{display:grid;gap:18px;justify-items:start}
+.eng-txt>p{color:#d9c5b1;font-size:17px;max-width:44em}
+.eng-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:n}
+.eng-steps li{counter-increment:n;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:14px 18px;font-size:14px;color:#d9c5b1;line-height:1.45}
+.eng-steps li::before{content:counter(n);grid-row:span 2;font-family:Lora,serif;font-size:30px;color:#e8b98a;line-height:1}
+.eng-steps b{display:block;color:#fff;font-size:15px}
+.eng-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 20px;border-top:1px solid rgba(255,255,255,.14);padding-top:22px;margin-bottom:18px}
+.eng-head h3{font-family:"Be Vietnam Pro",sans-serif;font-weight:700;font-size:18px;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.eng-head span{font-size:14px;color:#d9c5b1}
+.eng-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.eng-grid .card{background:#3a271a;border-color:rgba(255,255,255,.1);color:#f6ece0}
+.eng-grid .card .sp,.eng-grid .tag{color:#cdb59e}
+.eng-grid .plus{background:#e8b98a;color:var(--dark)}
+.badge{position:absolute;top:10px;left:10px;background:var(--dark);color:#fff;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:5px 9px}
+.eng-grid .badge{display:none}
+.card .ph{position:relative}
+.engnote{background:#2a1a10;color:#f6ece0;padding:10px 14px;font-size:14px;font-weight:600}
 /* line strip */
 .strip{background:#fff;border-bottom:1px solid var(--line)}
 .strip .wrap{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-block:22px;gap:0}
@@ -163,8 +187,10 @@ dialog::backdrop{background:rgba(30,18,10,.65)}
 .chs i{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none}
 .chs svg{width:18px;height:18px}
 .x{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--dark);color:#fff;font-size:24px;cursor:pointer}
+@media(max-width:1180px){.menu{gap:4px 14px}.menu a{font-size:12.5px;letter-spacing:.03em}.logo img{height:48px}}
+@media(max-width:1080px){nav .menu{display:none}.icons{margin-left:auto}}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.feats{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}.wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:860px){.menu{display:none}.icons{margin-left:auto}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.bans{grid-template-columns:minmax(0,1fr)}.trust{grid-template-columns:repeat(2,minmax(0,1fr))}.trust div:nth-child(2){border-right:0}.trust div:nth-child(-n+2){border-bottom:1px solid var(--line)}footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}.dl{grid-template-columns:minmax(0,1fr)}.slides{aspect-ratio:4/3}}
+@media(max-width:860px){.eng-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.eng-top{grid-template-columns:minmax(0,1fr)}.menu{display:none}.icons{margin-left:auto}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.bans{grid-template-columns:minmax(0,1fr)}.trust{grid-template-columns:repeat(2,minmax(0,1fr))}.trust div:nth-child(2){border-right:0}.trust div:nth-child(-n+2){border-bottom:1px solid var(--line)}footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}.dl{grid-template-columns:minmax(0,1fr)}.slides{aspect-ratio:4/3}}
 @media(max-width:600px){
  .logo img{height:46px}
  .hero .wrap{grid-template-columns:minmax(0,1fr)}
@@ -186,7 +212,7 @@ dialog::backdrop{background:rgba(30,18,10,.65)}
 <nav aria-label="Chính">
  <div class="wrap">
   <a class="logo" href="#top" aria-label="Plasti – Tiệm đèn dưới biển"><img src="img/logo.png" alt="Plasti – Tiệm đèn dưới biển"></a>
-  <div class="menu"><a href="#bo-suu-tap">Bộ sưu tập</a><a href="#bo-suu-tap" data-go="ngu">Đèn ngủ</a><a href="#bo-suu-tap" data-go="tuong">Đèn treo tường</a><a href="#goc-anh">Góc ảnh</a><a href="#cua-hang">Cửa hàng</a><a href="#lien-he">Liên hệ</a></div>
+  <div class="menu"><a href="#bo-suu-tap" data-go="ngu">Đèn trang trí</a><a href="#bo-suu-tap" data-go="tuong">Đèn treo tường</a><a href="#khac-ten">Khắc tên &amp; logo</a><a href="#goc-anh">Góc ảnh</a><a href="#cua-hang">Cửa hàng</a><a href="#lien-he">Liên hệ</a></div>
   <div class="icons" id="navIcons"></div>
  </div>
 </nav>
@@ -197,19 +223,41 @@ dialog::backdrop{background:rgba(30,18,10,.65)}
    <span class="eye"><span class="dots"><i style="background:#e5452f"></i><i style="background:#f2a93b"></i><i style="background:#8cc63f"></i><i style="background:#4a90d9"></i><i style="background:#9b59b6"></i></span>Đèn in 3D thủ công</span>
    <h1>Ánh sáng nhỏ cho những góc nhà thật xinh.</h1>
    <p>Mỗi chiếc đèn của Plasti được in 3D từ nhựa PLA thân thiện với môi trường, từng lớp mỏng xếp chồng lên nhau để khi bật lên, ánh sáng tỏa ra mềm và ấm.</p>
-   <a class="btn" href="#bo-suu-tap">Khám phá bộ sưu tập <span aria-hidden="true">→</span></a>
+   <div class="ctas"><a class="btn" href="#bo-suu-tap">Khám phá bộ sưu tập <span aria-hidden="true">→</span></a><a class="btn line" href="#khac-ten">Khắc tên lên đèn</a></div>
   </div>
   <div class="photo" id="show" aria-roledescription="carousel" aria-label="Ảnh đèn Plasti"><div class="dots2" id="showDots"></div><button class="sbtn p" id="sPrev" aria-label="Ảnh trước">‹</button><button class="sbtn n" id="sNext" aria-label="Ảnh sau">›</button></div>
   <div class="feats">
    <div class="feat"><svg viewBox="0 0 32 32"><path d="M6 10l10-5 10 5v12l-10 5-10-5z"/><path d="M6 10l10 5 10-5M16 15v12"/></svg>In 3D từ nhựa PLA</div>
    <div class="feat"><svg viewBox="0 0 32 32"><path d="M11 20a8 8 0 1 1 10 0v3H11z"/><path d="M12 27h8"/></svg>Bóng LED vàng ấm áp</div>
-   <div class="feat"><svg viewBox="0 0 32 32"><circle cx="11" cy="12" r="5"/><circle cx="21" cy="12" r="5"/><circle cx="16" cy="20" r="5"/></svg><span>Nhiều màu để lựa chọn<small>Có thể in tên và logo</small></span></div>
+   <div class="feat"><svg viewBox="0 0 32 32"><circle cx="11" cy="12" r="5"/><circle cx="21" cy="12" r="5"/><circle cx="16" cy="20" r="5"/></svg><span>Nhiều màu để lựa chọn<small>Có thể khắc tên và logo</small></span></div>
    <div class="feat"><svg viewBox="0 0 32 32"><path d="M16 27s-10-6-10-13a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 7-10 13-10 13z"/></svg><span>Làm thủ công<small>Tại xưởng in 3D của Plasti</small></span></div>
   </div>
  </div>
 </header>
 
 <section class="strip" aria-label="Các dòng đèn"><div class="wrap" id="strip"></div></section>
+
+<section class="eng" id="khac-ten">
+ <div class="wrap">
+  <div class="eng-top">
+   <div class="eng-txt">
+    <span class="eye">Điểm riêng của Plasti</span>
+    <h2>Khắc tên và logo lên chính chiếc đèn của bạn.</h2>
+    <p>Mỗi chiếc đèn được in 3D tại xưởng của Plasti, nên tên người thân, lời chúc ngắn hay logo quán đều có thể khắc lên đèn. Một món đồ chỉ thuộc về bạn, hợp làm quà tặng hoặc làm đèn mang thương hiệu cho quán và cửa hàng.</p>
+    <a class="btn light" href="https://zalo.me/0909145933" target="_blank" rel="noopener">Nhắn Zalo để khắc tên <span aria-hidden="true">→</span></a>
+   </div>
+   <div>
+    <ol class="eng-steps">
+     <li><b>Chọn mẫu</b>Một trong các loại đèn khắc tên được bên dưới.</li>
+     <li><b>Gửi tên hoặc logo</b>Nhắn Plasti nội dung, file logo và màu nhựa bạn thích.</li>
+     <li><b>Duyệt và nhận đèn</b>Plasti báo giá, gửi bản xem trước rồi in đèn cho bạn.</li>
+    </ol>
+   </div>
+  </div>
+  <div class="eng-head"><h3>Các loại đèn có thể khắc tên được</h3><span id="engCount"></span></div>
+  <div class="eng-grid" id="engGrid"></div>
+ </div>
+</section>
 
 <section class="sec" id="bo-suu-tap">
  <div class="wrap">
@@ -222,7 +270,7 @@ dialog::backdrop{background:rgba(30,18,10,.65)}
     <div class="im"><img src="img/h10.jpg" alt="Đèn bông bóng hình bông hoa đang sáng trên tường" loading="lazy"></div>
    </div>
    <div class="ban lt">
-    <div class="t"><span class="eye">Quà tặng</span><h2>Món quà nhỏ mà sáng mãi.</h2><p>Một chiếc đèn xinh hợp làm quà sinh nhật, Valentine hay tân gia. Nhắn Plasti để được tư vấn chọn mẫu và màu.</p><a class="btn" href="#lien-he">Nhắn chọn quà <span aria-hidden="true">→</span></a></div>
+    <div class="t"><span class="eye">Quà tặng</span><h2>Món quà nhỏ mà sáng mãi.</h2><p>Khắc tên người nhận lên một chiếc đèn xinh, hợp làm quà sinh nhật, Valentine hay tân gia. Nhắn Plasti để được tư vấn chọn mẫu và màu.</p><a class="btn" href="#lien-he">Nhắn chọn quà <span aria-hidden="true">→</span></a></div>
     <div class="im"><img src="img/h8.jpg" alt="Đèn lấy cây dù màu trắng hồng đang sáng" loading="lazy"></div>
    </div>
   </div>
@@ -230,7 +278,7 @@ dialog::backdrop{background:rgba(30,18,10,.65)}
   <div class="trust">
    <div><svg viewBox="0 0 32 32"><path d="M6 10l10-5 10 5v12l-10 5-10-5z"/></svg><p><b>Nhựa PLA</b><span>Gốc thực vật, không chứa BPA</span></p></div>
    <div><svg viewBox="0 0 32 32"><path d="M11 20a8 8 0 1 1 10 0v3H11z"/><path d="M12 27h8"/></svg><p><b>Bóng LED vàng</b><span>Từ 1W đến 5W, tiết kiệm điện</span></p></div>
-   <div><svg viewBox="0 0 32 32"><circle cx="11" cy="12" r="5"/><circle cx="21" cy="12" r="5"/><circle cx="16" cy="20" r="5"/></svg><p><b>Nhiều màu nhựa</b><span>Có thể in tên và logo theo yêu cầu</span></p></div>
+   <div><svg viewBox="0 0 32 32"><circle cx="11" cy="12" r="5"/><circle cx="21" cy="12" r="5"/><circle cx="16" cy="20" r="5"/></svg><p><b>Nhiều màu nhựa</b><span>Khắc tên và logo theo yêu cầu</span></p></div>
    <div><svg viewBox="0 0 32 32"><path d="M5 7h22v15H14l-6 5v-5H5z"/></svg><p><b>Tư vấn tận tình</b><span>Qua Zalo, Instagram, Facebook, TikTok</span></p></div>
   </div>
  </div>
@@ -264,7 +312,7 @@ dialog::backdrop{background:rgba(30,18,10,.65)}
 <footer id="lien-he">
  <div class="wrap">
   <div class="cols">
-   <div><p class="big">Plasti – Tiệm đèn dưới biển</p><p>Đèn in 3D thủ công cho nhà ở, quán xá và làm quà tặng. Nhắn tin để đặt đèn hoặc hỏi thêm về màu sắc, kích thước, in tên và logo.</p><div class="soc" id="soc"></div></div>
+   <div><p class="big">Plasti – Tiệm đèn dưới biển</p><p>Đèn in 3D thủ công cho nhà ở, quán xá và làm quà tặng. Nhắn tin để đặt đèn hoặc hỏi thêm về màu sắc, kích thước, khắc tên và logo.</p><div class="soc" id="soc"></div></div>
    <div><h4>Bộ sưu tập</h4><ul id="fLines1"></ul></div>
    <div><h4>&nbsp;</h4><ul id="fLines2"></ul></div>
    <div><h4>Liên hệ</h4><ul id="fContact"></ul></div>
@@ -282,6 +330,7 @@ dialog::backdrop{background:rgba(30,18,10,.65)}
    <h2 id="dName"></h2>
    <div class="price" id="dPrice"></div>
    <p class="desc" id="dDesc"></p>
+   <p class="engnote" id="dEng" hidden>Mẫu này có thể khắc tên và logo theo yêu cầu.</p>
    <ul id="dSpec"></ul>
    <p class="pla" id="dPla"></p>
    <div class="msg"><span id="dMsg"></span><button id="copy">Chép tin nhắn</button></div>
@@ -310,18 +359,18 @@ const MAT="Chất liệu: Nhựa PLA";
 const PLA="PLA - một loại nhựa có nguồn gốc từ thực vật, không chứa BPA, nên rất thân thiện với môi trường.";
 const XOE=["Tổng chiều cao: 14,2 cm","Chiều cao chụp đèn: 7,7 cm","Đường kính chụp đèn: 20,7 cm","Chiều cao chân đèn: 6,5 cm"];
 const LAMPS=[
- {id:"xoe",name:"Đèn xoè",cat:"ngu",price:279000,short:"Ø 20,7 cm · cao 14,2 cm",spec:XOE,desc:"Chụp đèn xếp nếp xoè rộng trên chân tròn, ánh sáng hắt xuống mặt bàn ấm áp.",img:["xoe-0","xoe-1","xoe-2","h4","h5","xoe-strip"]},
- {id:"xoepastel",name:"Đèn xoè pastel",cat:"ngu",price:279000,short:"Ø 20,7 cm · cao 14,2 cm",spec:XOE,desc:"Dáng đèn xoè trong những cặp màu pastel vàng, hồng, xanh, xanh lá, tha hồ phối màu.",img:["xoepastel-0","xoepastel-1","xoepastel-2","xoepastel-strip"]},
- {id:"hailong",name:"Đèn hai lồng",cat:"ngu",price:479000,short:"Ø 25 cm · cao 29 cm · LED 3W",spec:["Đường kính đèn: 25 cm","Chiều cao đèn: 29 cm","Công suất: bóng đèn LED vàng 3W"],desc:"Hai lớp chụp đèn chồng lên nhau trên thân cao, dáng thanh lịch cho bàn đầu giường.",img:["hailong-0","hailong-1","hailong-2","h11","h12","hailong-strip"]},
+ {id:"xoe",eng:1,name:"Đèn xoè",cat:"ngu",price:279000,short:"Ø 20,7 cm · cao 14,2 cm",spec:XOE,desc:"Chụp đèn xếp nếp xoè rộng trên chân tròn, ánh sáng hắt xuống mặt bàn ấm áp.",img:["xoe-0","xoe-1","xoe-2","h4","h5","xoe-strip"]},
+ {id:"xoepastel",eng:1,name:"Đèn xoè pastel",cat:"ngu",price:279000,short:"Ø 20,7 cm · cao 14,2 cm",spec:XOE,desc:"Dáng đèn xoè trong những cặp màu pastel vàng, hồng, xanh, xanh lá, tha hồ phối màu.",img:["xoepastel-0","xoepastel-1","xoepastel-2","xoepastel-strip"]},
+ {id:"hailong",eng:1,name:"Đèn hai lồng",cat:"ngu",price:479000,short:"Ø 25 cm · cao 29 cm · LED 3W",spec:["Đường kính đèn: 25 cm","Chiều cao đèn: 29 cm","Công suất: bóng đèn LED vàng 3W"],desc:"Hai lớp chụp đèn chồng lên nhau trên thân cao, dáng thanh lịch cho bàn đầu giường.",img:["hailong-0","hailong-1","hailong-2","h11","h12","hailong-strip"]},
  {id:"nepgap",name:"Đèn nếp gấp",cat:"ngu",price:299000,short:"Ø 15 cm · cao 20 cm · LED 3W",spec:["Đường kính đèn: 15 cm","Chiều cao đèn: 20 cm","Công suất: bóng đèn LED vàng 3W"],desc:"Chụp đèn gấp nếp như giấy, bật lên thấy rõ từng đường gấp sáng tối.",img:["nepgap-0","nepgap-1","nepgap-2","h0","h2","nepgap-strip"]},
- {id:"hoa6",name:"Đèn hoa 6 cánh",cat:"ngu",price:399000,short:"Ø 14,5 cm · cao 29 cm · LED 1W",spec:["Đường kính đèn: 14,5 cm","Chiều cao đèn: 29 cm","Công suất: bóng đèn LED vàng 1W"],desc:"Thân đèn hình bông hoa sáu cánh, sáng lung linh như một chiếc kẹo dẻo.",img:["hoa6-0","hoa6-1","hoa6-2","h13","hoa6-strip"]},
- {id:"thang",name:"Đèn thẳng",cat:"ngu",price:329000,short:"Cao 35,5 cm · Ø 15 cm · LED 1W",spec:["Tổng chiều cao: 35,5 cm","Đường kính chụp đèn: 15 cm","Công suất: bóng đèn LED vàng 1W"],desc:"Chụp đèn gợn sóng trên ba chân gỗ, cao gọn, hợp góc đọc sách và kệ tủ.",img:["thang-0","thang-1","thang-2","h3","h1","thang-strip"]},
+ {id:"hoa6",eng:1,name:"Đèn hoa 6 cánh",cat:"ngu",price:399000,short:"Ø 14,5 cm · cao 29 cm · LED 1W",spec:["Đường kính đèn: 14,5 cm","Chiều cao đèn: 29 cm","Công suất: bóng đèn LED vàng 1W"],desc:"Thân đèn hình bông hoa sáu cánh, sáng lung linh như một chiếc kẹo dẻo.",img:["hoa6-0","hoa6-1","hoa6-2","h13","hoa6-strip"]},
+ {id:"thang",eng:1,name:"Đèn thẳng",cat:"ngu",price:329000,short:"Cao 35,5 cm · Ø 15 cm · LED 1W",spec:["Tổng chiều cao: 35,5 cm","Đường kính chụp đèn: 15 cm","Công suất: bóng đèn LED vàng 1W"],desc:"Chụp đèn gợn sóng trên ba chân gỗ, cao gọn, hợp góc đọc sách và kệ tủ.",img:["thang-0","thang-1","thang-2","h3","h1","thang-strip"]},
  {id:"xeply",name:"Đèn xếp ly",cat:"ngu",price:379000,short:"Cao 26 cm · Ø 25,5 cm · LED 3W",spec:["Tổng chiều cao: 26 cm","Đường kính chụp đèn: 25,5 cm","Công suất: bóng đèn LED vàng 3W"],desc:"Chụp đèn xếp ly rộng trên thân côn, dáng như cây nấm nhỏ, nhiều màu để chọn.",img:["xeply-0","xeply-1","xeply-2","xeply-3","xeply-4","xeply-5","h6","h7"]},
- {id:"laycaydu",name:"Đèn lấy cây dù",cat:"ngu",price:329000,short:"Cao 29 cm · Ø 20 cm · LED 1W",spec:["Tổng chiều cao: 29 cm","Đường kính chụp đèn: 20 cm","Công suất: bóng đèn LED vàng 1W"],desc:"Thân đèn sáng như cán dù, chụp xếp ly mở ra như chiếc dù nhỏ. Có bản trắng và mint tím.",img:["laycaydu-0","laycaydu-1","laycaydu-2","h8","laycaydu-strip"]},
- {id:"bongbong",name:"Đèn bông bóng",cat:"tuong",price:459000,short:"Ø 25 cm · LED 3W",spec:["Đường kính đèn: 25 cm","Công suất: bóng đèn LED vàng 3W"],desc:"Đèn gắn tường hình bông hoa tròn trịa, bật lên như một bông hoa phát sáng.",img:["bongbong-0","bongbong-1","bongbong-2","h10","bongbong-strip"]},
- {id:"candy",name:"Đèn candy",cat:"tuong",price:429000,short:"Ø 25 cm · LED 5W",spec:["Đường kính đèn: 25 cm","Công suất: bóng đèn LED vàng 5W"],desc:"Đèn gắn tường nhiều vòng màu như viên kẹo, phối màu theo sở thích.",img:["candy-0","candy-1","candy-2","candy-3","candy-4","candy-5","h9"]}
+ {id:"laycaydu",eng:1,name:"Đèn lấy cây dù",cat:"ngu",price:329000,short:"Cao 29 cm · Ø 20 cm · LED 1W",spec:["Tổng chiều cao: 29 cm","Đường kính chụp đèn: 20 cm","Công suất: bóng đèn LED vàng 1W"],desc:"Thân đèn sáng như cán dù, chụp xếp ly mở ra như chiếc dù nhỏ. Có bản trắng và mint tím.",img:["laycaydu-0","laycaydu-1","laycaydu-2","h8","laycaydu-strip"]},
+ {id:"bongbong",eng:1,name:"Đèn bông bóng",cat:"tuong",price:459000,short:"Ø 25 cm · LED 3W",spec:["Đường kính đèn: 25 cm","Công suất: bóng đèn LED vàng 3W"],desc:"Đèn gắn tường hình bông hoa tròn trịa, bật lên như một bông hoa phát sáng.",img:["bongbong-0","bongbong-1","bongbong-2","h10","bongbong-strip"]},
+ {id:"candy",eng:1,name:"Đèn candy",cat:"tuong",price:429000,short:"Ø 25 cm · LED 5W",spec:["Đường kính đèn: 25 cm","Công suất: bóng đèn LED vàng 5W"],desc:"Đèn gắn tường nhiều vòng màu như viên kẹo, phối màu theo sở thích.",img:["candy-0","candy-1","candy-2","candy-3","candy-4","candy-5","h9"]}
 ];
-const CAT={ngu:"Đèn ngủ",tuong:"Đèn treo tường"};
+const CAT={ngu:"Đèn trang trí",tuong:"Đèn treo tường"};
 const vnd=n=>n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,".")+" VNĐ";
 const src=k=>`img/${k}.jpg`;
 const $=id=>document.getElementById(id);
@@ -330,11 +379,13 @@ $('navIcons').innerHTML=CONTACT.slice(0,4).map(c=>`<a class="ic" href="${c.url}"
 $('strip').innerHTML=LAMPS.map(l=>`<button data-id="${l.id}"><img src="${src(l.img[0])}" alt="" loading="lazy">${l.name.replace('Đèn ','')}</button>`).join('');
 
 let cur="all";
-const TABS=[["all","Tất cả"],["ngu","Đèn ngủ"],["tuong","Đèn treo tường"]];
+const TABS=[["all","Tất cả"],["ngu","Đèn trang trí"],["tuong","Đèn treo tường"],["eng","Khắc tên được"]];
 const render=()=>{
  $('tabs').innerHTML=TABS.map(([k,t])=>`<button class="tab" data-k="${k}" aria-pressed="${k===cur}">${t}</button>`).join('');
- $('grid').innerHTML=LAMPS.filter(l=>cur==="all"||l.cat===cur).map(l=>`<button class="card" data-id="${l.id}"><div class="ph"><img src="${src(l.img[0])}" alt="${l.name}" loading="lazy"></div><div class="b"><span class="tag">${CAT[l.cat]}</span><h3>${l.name}</h3><span class="sp">${l.short}</span><span class="pr">${vnd(l.price)}<span class="plus" aria-hidden="true">+</span></span></div></button>`).join('')};
+ $('grid').innerHTML=LAMPS.filter(l=>cur==="all"||(cur==="eng"?l.eng:l.cat===cur)).map(l=>`<button class="card" data-id="${l.id}"><div class="ph"><img src="${src(l.img[0])}" alt="${l.name}" loading="lazy">${l.eng?'<span class="badge">Khắc tên được</span>':''}</div><div class="b"><span class="tag">${CAT[l.cat]}</span><h3>${l.name}</h3><span class="sp">${l.short}</span><span class="pr">${vnd(l.price)}<span class="plus" aria-hidden="true">+</span></span></div></button>`).join('')};
 render();
+const EL=LAMPS.filter(l=>l.eng);$('engCount').textContent=`${EL.length} mẫu · nhắn Plasti để được báo giá khắc`;
+$('engGrid').innerHTML=EL.map(l=>`<button class="card" data-id="${l.id}"><div class="ph"><img src="${src(l.img[0])}" alt="${l.name}" loading="lazy"></div><div class="b"><span class="tag">${CAT[l.cat]}</span><h3>${l.name}</h3><span class="sp">${l.short}</span><span class="pr">${vnd(l.price)}<span class="plus" aria-hidden="true">+</span></span></div></button>`).join('');
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){cur=b.dataset.k;render()}});
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>{cur=a.dataset.go;render();$('bo-suu-tap').scrollIntoView()}));
 
@@ -368,7 +419,7 @@ const open=id=>{const l=LAMPS.find(x=>x.id===id);if(!l)return;n=l.img.length;
  $('thumbs').innerHTML=l.img.map((k,i)=>`<button data-i="${i}" aria-current="${i===0}" aria-label="Ảnh ${i+1}"><img src="${src(k)}" alt=""></button>`).join('');
  $('dCat').textContent=CAT[l.cat];$('dName').textContent=l.name;$('dPrice').textContent=vnd(l.price);$('dDesc').textContent=l.desc;
  $('dSpec').innerHTML=[MAT,...l.spec].map(s=>`<li>${s}</li>`).join('');$('dPla').textContent=PLA;
- msg=`Chào Plasti, mình muốn đặt ${l.name} (${vnd(l.price)}).`;$('dMsg').textContent=msg;$('copy').textContent="Chép tin nhắn";
+ $('dEng').hidden=!l.eng;msg=l.eng?`Chào Plasti, mình muốn đặt ${l.name} (${vnd(l.price)}) và khắc tên/logo.`:`Chào Plasti, mình muốn đặt ${l.name} (${vnd(l.price)}).`;$('dMsg').textContent=msg;$('copy').textContent="Chép tin nhắn";
  $('dCh').innerHTML=CONTACT.map(c=>`<a href="${c.url}" target="_blank" rel="noopener"><i style="background:${c.bg};color:#fff">${ICON[c.k]}</i>Nhắn qua ${c.name}</a>`).join('');
  dlg.showModal?dlg.showModal():dlg.setAttribute('open','');sl.scrollLeft=0};
 document.body.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b&&!b.closest('dialog')){e.preventDefault();open(b.dataset.id)}});
